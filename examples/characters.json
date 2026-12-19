@@ -1,0 +1,15 @@
+{
+  "style": "Detailed Hand-Drawn Cartoon Stickman",
+  "characters": [
+    {"name": "soldier", "description": "Steel helmet, slate-blue field uniform, backpack, belt and stylized rifle silhouette."},
+    {"name": "knight", "description": "Helmet, articulated plate armor, pauldrons, shield and sword."},
+    {"name": "police", "description": "Peaked cap, navy uniform, badge, radio and utility belt."}
+  ],
+  "shared_visual_rules": {
+    "proportions": "oversized head, compact torso and limbs",
+    "outline": "dark, rounded, slightly irregular hand-drawn contour",
+    "palette": "muted slate blue, charcoal, warm gray, brown and restrained brass",
+    "shading": "simple two-dimensional cel shading",
+    "background": "transparent"
+  }
+}
