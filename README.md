@@ -1,20 +1,19 @@
 # Hand-Drawn Stickman Engine
 
-A deterministic, Python-based vector character generator. It creates consistent hand-drawn cartoon stickman characters without AI image generation.
+A deterministic Python vector-character generator. Artwork is authored as layered SVG paths and shapes; no AI image-generation model or remote image API is used.
 
-## First prototype
+## Approved first character set
 
-Included character presets:
-- **Soldier** — steel helmet, slate-blue uniform, webbing, backpack and rifle silhouette.
-- **Knight** — articulated plate armor, helmet, pauldrons, belt and sword.
-- **Police officer** — peaked cap, navy uniform, badge, radio and utility belt.
+- **Soldier:** oversized sand-colored combat helmet with front mount and chin straps; camouflage uniform; olive tactical vest with multiple utility pouches; side holster; two-handed rifle pose.
+- **Knight:** compact chibi silhouette in dark steel full plate; pointed closed helmet with black eye openings and gold trim; layered pauldrons, breastplate, gauntlets, greaves, belt medallion and sword.
+- **Police officer:** navy peaked cap and uniform, shirt collar, chest pockets, badge, name plate, radio and equipment belt. This is a provisional police design because the original third reference image is not available in the current file attachments.
 
-The visual system uses a shared oversized-head / compact-body proportion, dark slightly irregular outlines, muted flat colors and restrained cel shading. Clothing and equipment are drawn as separate SVG layers so the design can be extended.
+All three presets use a common 480 × 800 canvas and a consistent dark hand-inked outline language. The soldier and knight are redesigned toward the supplied visual references. The current geometry is a hand-drawn vector prototype and still requires visual review against the source images; it is not a pixel-identical tracing.
 
 ## Requirements
 
 - Python 3.10+
-- CairoSVG (for transparent PNG export)
+- CairoSVG for transparent PNG export
 
 ## Install
 
@@ -22,12 +21,11 @@ The visual system uses a shared oversized-head / compact-body proportion, dark s
 python -m venv .venv
 # macOS / Linux
 source .venv/bin/activate
-# Windows PowerShell
-# .venv\Scripts\Activate.ps1
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 ```
 
-## Generate the three presets
+## Generate all characters
 
 ```bash
 python main.py --all --output output
@@ -41,29 +39,30 @@ python main.py --character knight --output output
 python main.py --character police --output output
 ```
 
-Each generated character produces:
-- `<character>.svg` — editable vector artwork with a transparent background.
-- `<character>.png` — transparent PNG render.
-- `<character>.json` — character metadata and the generation settings.
+Each character produces:
+- `<character>.svg` — editable vector art with transparent background.
+- `<character>.png` — transparent PNG.
+- `<character>.json` — metadata and generation settings.
 
-Use `--scale 2` to increase PNG output resolution:
+Use `--scale 2` for a larger PNG:
 
 ```bash
 python main.py --character soldier --output output --scale 2
 ```
 
-## Architecture
+## Source layout
 
-- `stickman_engine/drawing.py`: SVG primitives and reusable drawing helpers.
-- `stickman_engine/characters.py`: role-specific layered character construction.
-- `stickman_engine/exporter.py`: SVG, PNG and JSON export.
-- `main.py`: command-line interface.
+- `stickman_engine/drawing.py` — reusable SVG primitives.
+- `stickman_engine/characters.py` — layered role-specific character geometry.
+- `stickman_engine/exporter.py` — SVG, PNG and JSON export.
+- `main.py` — command-line interface.
+- `tests/` — basic generation tests.
 
-All artwork is generated from hand-authored SVG paths and shapes. No diffusion model, image API or external asset download is used.
+## Current scope
 
-## Current prototype scope
+This version generates three static character presets. It does not yet provide natural-language parsing, a full interchangeable equipment editor, skeletal posing, or animation-frame export. Those should be added after the static character artwork passes visual acceptance.
 
-This is the first runnable art-and-export prototype, not yet a natural-language parser or a full skeletal animation editor. The three presets share a consistent coordinate system and reusable drawing primitives. The next extension points are configurable clothing/equipment inventories, pose parameters, reusable skeleton joints and animation frame export.
+No downloaded character image is embedded in the output; all character art is produced by the Python/SVG code.
 
 ## License
 
